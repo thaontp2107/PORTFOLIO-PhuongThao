@@ -281,7 +281,7 @@ main{
 .duan{
     border: 1px solid white;
     border-radius: 8px;
-    padding: 10px;
+    padding: 15px 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -292,7 +292,7 @@ main{
     box-shadow: -6px 8px 18px rgba(201, 36, 24, 0.5) ;
 }
 .duan div:nth-child(5) {
-    height: 150px;
+    height: 100px;
     margin: 10px auto;
     font-size: 15px;
     font-style: oblique;
@@ -329,6 +329,12 @@ main{
     border-color: green;
     color: white;
 }
+.duan-footer-actions{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+}
 .duan .nut-chitiet:hover{
     transition: all 0.2s;
     transform: translateX(6px);
@@ -336,11 +342,12 @@ main{
 .duan .duan-lk{
     display: flex;
     flex-direction: row;
-    gap: 20px;
+    gap: 10px;
 }
-.duan .duan-lk a{
+.duan-footer-actions .duan-lk a{
     border: 1px solid #1049c2;
-
+    text-decoration: none;
+    padding: 0 5px;
 }
 
 #knghiem{
@@ -353,13 +360,14 @@ main{
     max-width: 850px;
     margin: 30px auto;
     padding-left: 35px;
+    
 }
 .tgian::before {
     content: "";
     position: absolute;
     left: 10px;
-    top: 5px;
-    bottom: 5px;
+    top: 0;
+    bottom: 0;
     width: 3px;
     background-color: #cbd5e1;
 }
@@ -374,8 +382,7 @@ main{
     font-weight: bold;
     color: rgb(196, 36, 24);
     font-size: 18px;
-    text-align: right;
-    padding-top: 5px;
+    margin: 0;
 }
 .moctgian-nd {
     background-color: #f8fafc;
@@ -384,18 +391,7 @@ main{
     border: 1px solid #e2e8f0;
     box-shadow: 4px 4px 6px rgba(202, 1, 1, 0.65);
 }
-.moctgian-nd::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 13px;
-    height: 13px;
-    background-color: #2563eb;
-    border: 3px solid white;
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px #2563eb;
-}
+
 .moctgian-nd h3 {
     margin: 0 0 8px;
     color: #141c28;
