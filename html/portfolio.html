@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="../css/index-style.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
     <header>
@@ -20,6 +20,9 @@
                 <li><a href="#lienhe">Liên hệ</a></li>
             </ul>
         </nav>
+
+        <button id="menuToggle" type="button">☰</button>
+        <button id="themeToggle" type="button">☀</button>
     </header>   
 
     <main>
@@ -156,18 +159,15 @@
                     <h2>&#128193; Dự án cá nhân</h2>
                     <nav class="duan-filter">
                         <ul>
-                            <li><a type="button" class="active" data-filter="all">Tất cả</a></li>
-                            <li><a type="button"  data-filter="website">Website</a> </li>
-                            <li><a type="button" data-filter="application">Application</a> </li>
+                            <li><button type="button" class="active" data-filter="all">Tất cả</button></li>
+                            <li><button type="button" data-filter="website">Website</button></li>
+                            <li><button type="button" data-filter="application">Application</button></li>
                         </ul>
                     </nav>
                 </div>
                 <hr>
                 
-                <p>
-                    Những dự án tôi đã thực hiện trong quá trình học tập,
-                    rèn luyện kỹ năng và phát triển bản thân.
-                </p>
+                <p> Những dự án tôi đã thực hiện trong quá trình học tập, rèn luyện kỹ năng và phát triển bản thân.</p>
             </div>
 
             <div class="duan" id="qlsv" data-category="website">
@@ -186,7 +186,7 @@
                         <button class="nut-chitiet" data-target="chitiet-qlsv"> Xem chi tiết</button>
                     </div>
                     <div class="duan-lk">
-                        <a href="LINK_GITHUB_QLSV" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
+                        <a href="https://github.com/thaontp2107/school_management_web.git" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
                         <a href="LINK_DEMO_QLSV" target="_blank" rel="noopener noreferrer">Xem demo &nearr;</a>
                     </div>
                 </div>
@@ -210,7 +210,7 @@
                        <button class="nut-chitiet" data-target="chitiet-ghichu">Xem chi tiết</button>
                     </div>
                     <div class="duan-lk">
-                        <a href="LINK_GITHUB_GHICHU" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
+                        <a href="https://github.com/thaontp2107/my_note_app.git" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
                         <a href="LINK_DEMO_GHICHU" target="_blank" rel="noopener noreferrer">Xem demo &nearr;</a>
                     </div>
                 </div>
@@ -235,7 +235,7 @@
                         <button class="nut-chitiet" data-target="chitiet-gtnt">Xem chi tiết</button>
                     </div>
                     <div class="duan-lk">
-                        <a href="LINK_GITHUB_PORTFOLIO" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
+                        <a href="https://github.com/thaontp2107/PORTFOLIO-PhuongThao.git" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
                         <a href="LINK_DEMO_PORTFOLIO" target="_blank" rel="noopener noreferrer">Xem demo &nearr;</a>
                     </div>
                 </div>
@@ -245,7 +245,7 @@
                 <button type="button" class="btn-dong" id="btnDong">&times;</button>
                 <article id="chitiet-qlsv">
                     <h3>Chi tiết: Website quản lý sinh viên</h3>
-                    <img src="images/portfolio.png" alt="Giao diện website giới thiệu bản thân">
+                    
                     <h4>1. Bài toán cần giải quyết</h4>
                     <p>
                         Việc quản lý thông tin sinh viên thủ công gây khó khăn
@@ -401,7 +401,7 @@
             <!-- Biểu mẫu liên hệ -->
             <div class="contact-form">
                 <h3>Gửi lời nhắn</h3>
-                <form id="contactForm">
+                <form id="contactForm" novalidate>
                     <div class="form-group">
                         <label for="ten">Họ và tên</label>
                         <input type="text" id="ten" name="ten"  placeholder="Nhập họ và tên">
@@ -418,7 +418,8 @@
                         <label for="nd">Nội dung</label>
                         <textarea id="nd" name="nd" rows="5"  placeholder="Nhập nội dung liên hệ"></textarea>
                     </div>
-                    <p id="formMessage"><button type="submit">Gửi liên hệ</button></p>
+                    <button type="submit">Gửi liên hệ</button>
+                    <p id="formMessage"></p>
                 </form>
             </div>
         </section>
@@ -437,6 +438,6 @@
         <p><button id="back">&#8593;</button></p>
     </footer>
 
-    <script src="../javascript/main.js"></script>
+    <script src="../javascript/js.js"></script>
 </body>
 </html>
