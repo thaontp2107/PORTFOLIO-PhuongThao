@@ -33,6 +33,7 @@ header{
     left: 10%;
     z-index: 1000;
 }
+
 header nav ul{
     display: flex;
     gap: 40px;
@@ -631,6 +632,11 @@ footer button:hover{
     }
 }
 
+/* Mac dinh an nut menu tren may tinh */
+#menuToggle {
+    display: none;
+}
+
 /* MAY TINH BANG - 768px */
 @media (min-width: 701px) and (max-width: 900px) {
     header {
@@ -1037,10 +1043,7 @@ footer button:hover{
     cursor: pointer;
 }
 
-/* Mac dinh an nut menu tren may tinh */
-#menuToggle {
-    display: none;
-}
+
 
 /* GIAO DIEN SANG */
 body.light-theme {
