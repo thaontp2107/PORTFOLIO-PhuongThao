@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <div class="ntpt">
+        <div>
             <a href="#trchu">PHƯƠNG THẢO&#127801;</a>
         </div>
         <nav id="menu">
@@ -20,9 +20,8 @@
                 <li><a href="#lienhe">Liên hệ</a></li>
             </ul>
         </nav>
-
-        <button id="menuToggle" type="button">☰</button>
         <button id="themeToggle" type="button">☀</button>
+        <button id="menuToggle" type="button">☰</button>
     </header>   
 
     <main>
@@ -157,7 +156,7 @@
             <div class="duan-header">
                 <div>
                     <h2>&#128193; Dự án cá nhân</h2>
-                    <nav class="duan-filter">
+                    <nav class="duan-menu">
                         <ul>
                             <li><button type="button" class="active" data-filter="all">Tất cả</button></li>
                             <li><button type="button" data-filter="website">Website</button></li>
@@ -170,42 +169,20 @@
                 <p> Những dự án tôi đã thực hiện trong quá trình học tập, rèn luyện kỹ năng và phát triển bản thân.</p>
             </div>
 
-            <div class="duan" id="qlsv" data-category="website">
-                <span class="loai-duan">&bull; WEBSITE  &bull; 10/2025 - 12/2025</span>
-                <h3>&#128205;Website quản lý sinh viên</h3>
-                <img src="../images/webqlsv.png" alt="Giao diện website quản lý sinh viên">
-                
-                <p class="duan-congnghe"> HTML5 &bull; CSS3 &bull; JavaScript </p>
-                <div>
-                    <p> Website hỗ trợ quản lý thông tin sinh viên một cách tập trung, khoa học với các tính năng thêm, sửa, xóa và tìm kiếm cơ bản. </p>
-                    <p><strong>Vai trò:</strong> Lập trình viên chính – thiết kế giao diện và lập trình chức năng.</p>
-                </div>
-            
-                <div class="duan-footer-actions">
-                    <div class="xemchitiet">
-                        <button class="nut-chitiet" data-target="chitiet-qlsv"> Xem chi tiết</button>
-                    </div>
-                    <div class="duan-lk">
-                        <a href="https://github.com/thaontp2107/school_management_web.git" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
-                        <a href="LINK_DEMO_QLSV" target="_blank" rel="noopener noreferrer">Xem demo &nearr;</a>
-                    </div>
-                </div>
-            </div>
-
             <div class="duan" id="ghichu" data-category="application">
-                <span class="loai-duan">&bull; ỨNG DỤNG &bull; 01/2026 - 02/2026</span>
+                <img src="../images/ghichu.png" alt="Giao diện ứng dụng ghi chú">
+                <div class="mota">
+                    <span class="loai-duan">&bull; ỨNG DỤNG  &bull; 01/2026 - 02/2026</span>
+                    <span class="duan-congnghe"> Flutter &bull; Dart </span>
+                </div>
                 <h3>&#128205; Ứng dụng ghi chú cá nhân</h3>
                 
-                <img src="../images/ghichu.png" alt="Giao diện ứng dụng ghi chú">
-                <p class="duan-congnghe">
-                    Flutter &bull; Dart 
-                </p>
                 <div>
                     <p> Ứng dụng giúp người dùng ghi chú nhanh, phân loại và quản lý các công việc hàng ngày một cách trực quan, thuận tiện.</p>
                     <p><strong>Vai trò:</strong> Xây dựng giao diện ứng dụng.</p>
                 </div>
             
-                <div class="duan-footer-actions">
+                <div class="duan-footer">
                     <div class="xemchitiet">
                        <button class="nut-chitiet" data-target="chitiet-ghichu">Xem chi tiết</button>
                     </div>
@@ -217,20 +194,19 @@
             </div>
 
             <div class="duan" id="gtbt" data-category="website">
-                <span class="loai-duan">&bull; WEBSITE &bull; 03/2026 - 04/2026</span>
-                <h3>&#128205; Website giới thiệu bản thân</h3>
-                
                 <img src="../images/webgtbt.png" alt="Giao diện website giới thiệu bản thân">
-                <p class="duan-congnghe"> HTML5 &bull; CSS3 &bull; JavaScript </p>
+                <div class="mota">
+                    <span >&bull; WEBSITE &bull; 03/2026 - 04/2026</span>
+                    <span > HTML5 &bull; CSS3 &bull; JavaScript </span>
+                </div>
+                
+                <h3>&#128205; Website giới thiệu bản thân</h3>
                 <div>
                     <p> Website Portfolio cá nhân nhằm giới thiệu thông tin, học vấn, kỹ năng và các dự án đã thực hiện với giao diện tương thích đa thiết bị. </p>
-
-                    <p>
-                        <strong>Vai trò:</strong> Lập trình viên chính – thiết kế bố cục và lập trình toàn bộ.
-                    </p>
+                    <p><strong>Vai trò:</strong> Lập trình viên chính – thiết kế bố cục và lập trình toàn bộ. </p>
                 </div>
             
-                <div class="duan-footer-actions">
+                <div class="duan-footer">
                     <div class="xemchitiet">
                         <button class="nut-chitiet" data-target="chitiet-gtnt">Xem chi tiết</button>
                     </div>
@@ -241,11 +217,37 @@
                 </div>
             </div>
 
-            <dialog id="projectModal" class="duan-chitiet">
+            <div class="duan" id="qlsv" data-category="website">
+                <img src="../images/webqlsv.png" alt="Giao diện website quản lý sinh viên">
+                <div class="mota">
+                    <span class="loai-duan">&bull; WEBSITE  &bull; 10/2025 - 12/2025</span>
+                    <span class="duan-congnghe"> HTML5 &bull; CSS3 &bull; JavaScript </span>
+                </div>
+                <h3>&#128205;Website quản lý sinh viên</h3>
+
+                <div>
+                    <p> Website hỗ trợ quản lý thông tin sinh viên một cách tập trung, khoa học với các tính năng thêm, sửa, xóa và tìm kiếm cơ bản. </p>
+                    <p><strong>Vai trò:</strong> Lập trình viên chính – thiết kế giao diện và lập trình chức năng.</p>
+                </div>
+            
+                <div class="duan-footer">
+                    <div class="xemchitiet">
+                        <button class="nut-chitiet" data-target="chitiet-qlsv"> Xem chi tiết</button>
+                    </div>
+                    <div class="duan-lk">
+                        <a href="https://github.com/thaontp2107/school_management_web.git" target="_blank" rel="noopener noreferrer">Mã nguồn &nearr;</a>
+                        <a href="LINK_DEMO_QLSV" target="_blank" rel="noopener noreferrer">Xem demo &nearr;</a>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <dialog id="duan-an" class="duan-chitiet">
                 <button type="button" class="btn-dong" id="btnDong">&times;</button>
                 <article id="chitiet-qlsv">
                     <h3>Chi tiết: Website quản lý sinh viên</h3>
-                    
+
                     <h4>1. Bài toán cần giải quyết</h4>
                     <p>
                         Việc quản lý thông tin sinh viên thủ công gây khó khăn
@@ -282,30 +284,6 @@
                     </p>
                 </article>
 
-                <article id="chitiet-ghichu">
-                    <h3>Chi tiết: Ứng dụng ghi chú cá nhân</h3>
-                    
-                    <h4>1. Bài toán cần giải quyết</h4>
-                    <p> Người dùng cần một công cụ gọn nhẹ để ghi chép nhanh các ý tưởng, lưu trữ danh sách việc cần làm và phân loại thông tin ngay trên thiết bị di động mà không phụ thuộc vào kết nối mạng liên tục.</p>
-                    
-                    <h4>2. Các chức năng chính</h4>
-                    <ul>
-                        <li>Tạo, chỉnh sửa và xóa ghi chú cá nhân.</li>
-                        <li>Phân loại ghi chú theo chủ đề/thẻ.</li>
-                        <li>Lưu trữ dữ liệu cục bộ an toàn trên thiết bị.</li>
-                        <li>Giao diện trực quan, tương thích mượt mà trên nền tảng di động.</li>
-                    </ul>
-                    
-                    <h4>3. Đóng góp cá nhân</h4>
-                    <p> Phân tích yêu cầu, xây dựng giao diện ứng dụng bằng Flutter và thiết lập logic kết nối cơ sở dữ liệu cục bộ để lưu trữ dữ liệu người dùng. </p>
-                    
-                    <h4>4. Khó khăn và cách xử lý</h4>
-                    <p> Gặp khó khăn trong việc quản lý trạng thái ứng dụng (State Management) và kết nối lưu trữ cục bộ. Tôi đã nghiên cứu tài liệu về vòng đời widget trong Flutter và cách sử dụng SQLite để đồng bộ dữ liệu hiệu quả.</p>
-                    
-                    <h4>5. Kết quả và bài học rút ra</h4>
-                    <p> Nắm vững cách xây dựng ứng dụng di động đa nền tảng với Flutter/Dart, cải thiện kỹ năng tổ chức mã nguồn ứng dụng và xử lý dữ liệu cục bộ.</p>
-                </article>
-
                 <article id="chitiet-gtnt">
                     <h3>Chi tiết: Website giới thiệu bản thân</h3>
 
@@ -334,6 +312,30 @@
                     <h4>5. Kết quả và bài học rút ra</h4>
                     <p> Rèn luyện kỹ năng xây dựng website, thiết kế bố cục,
                         tổ chức nội dung và kết hợp HTML, CSS, JavaScript.</p>
+                </article>
+
+                <article id="chitiet-ghichu">
+                    <h3>Chi tiết: Ứng dụng ghi chú cá nhân</h3>
+                    
+                    <h4>1. Bài toán cần giải quyết</h4>
+                    <p> Người dùng cần một công cụ gọn nhẹ để ghi chép nhanh các ý tưởng, lưu trữ danh sách việc cần làm và phân loại thông tin ngay trên thiết bị di động mà không phụ thuộc vào kết nối mạng liên tục.</p>
+                    
+                    <h4>2. Các chức năng chính</h4>
+                    <ul>
+                        <li>Tạo, chỉnh sửa và xóa ghi chú cá nhân.</li>
+                        <li>Phân loại ghi chú theo chủ đề/thẻ.</li>
+                        <li>Lưu trữ dữ liệu cục bộ an toàn trên thiết bị.</li>
+                        <li>Giao diện trực quan, tương thích mượt mà trên nền tảng di động.</li>
+                    </ul>
+                    
+                    <h4>3. Đóng góp cá nhân</h4>
+                    <p> Phân tích yêu cầu, xây dựng giao diện ứng dụng bằng Html/Css và thiết lập logic kết nối cơ sở dữ liệu cục bộ để lưu trữ dữ liệu người dùng. </p>
+                    
+                    <h4>4. Khó khăn và cách xử lý</h4>
+                    <p> Gặp khó khăn trong việc quản lý trạng thái ứng dụng và kết nối lưu trữ cục bộ..</p>
+                    
+                    <h4>5. Kết quả và bài học rút ra</h4>
+                    <p> Nắm vững cách xây dựng ứng dụng di động đa nền tảng với Html/Css/javascript, cải thiện kỹ năng tổ chức mã nguồn ứng dụng và xử lý dữ liệu cục bộ.</p>
                 </article>
             </dialog>
         </section>
@@ -399,27 +401,26 @@
             </div>
 
             <!-- Biểu mẫu liên hệ -->
-            <div class="contact-form">
+            <div class="bieumau">
                 <h3>Gửi lời nhắn</h3>
-                <form id="contactForm" novalidate>
-                    <div class="form-group">
+                <form id="bieumaulh" novalidate>
+                    <div class="nhapnd">
                         <label for="ten">Họ và tên</label>
                         <input type="text" id="ten" name="ten"  placeholder="Nhập họ và tên">
                     </div>
-                    <div class="form-group">
+                    <div class="nhapnd">
                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" placeholder="Nhập email">
                     </div>
-                    <div class="form-group">
+                    <div class="nhapnd">
                         <label for="chude">Chủ đề</label>
                         <input type="text" id="chude" name="chude"  placeholder="Nhập chủ đề">
                     </div>
-                    <div class="form-group">
+                    <div class="nhapnd">
                         <label for="nd">Nội dung</label>
                         <textarea id="nd" name="nd" rows="5"  placeholder="Nhập nội dung liên hệ"></textarea>
                     </div>
                     <button type="submit">Gửi liên hệ</button>
-                    <p id="formMessage"></p>
                 </form>
             </div>
         </section>
@@ -434,7 +435,8 @@
         <div>
             <p>Liên hệ: </p>
             <p>Email: thaontp2107@gmail.com</p>
-            <p>Facebook: <a href="https://www.facebook.com/nt.phuong.thao.161865/">https://www.facebook.com/nt.phuong.thao.161865/</a></div></p>
+            <p>Facebook: <a href="https://www.facebook.com/nt.phuong.thao.161865/">https://www.facebook.com/nt.phuong.thao.161865/</a></p>
+        </div>
         <p><button id="back">&#8593;</button></p>
     </footer>
 

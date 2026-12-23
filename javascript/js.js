@@ -39,43 +39,43 @@ function initMobileMenu() {
     });
 }
 
-
 // 2. LOC DU AN THEO NHOM
 function initProjectFilter() {
-    const filterLinks = document.querySelectorAll(
-        ".duan-filter [data-filter]"
-    );
+    // Lay cac nut loc
+    const filterButtons = document.querySelectorAll(".duan-menu button");
 
-    const projectCards = document.querySelectorAll(
-        "#duan > .duan[data-category]"
-    );
+    // Lay danh sach du an
+    const projects = document.querySelectorAll("#duan > .duan[data-category]");
 
-    if (filterLinks.length === 0 || projectCards.length === 0) return;
+    // Lap qua tung nut loc
+    filterButtons.forEach(function (button) {
 
-    filterLinks.forEach(function (link) {
-        link.addEventListener("click", function (event) {
-            event.preventDefault();
+        button.addEventListener("click", function () {
 
-            const selectedFilter = link.dataset.filter;
+            // Lay loai du an can loc
+            const filter = button.dataset.filter;
 
-            // Cap nhat nut dang duoc chon
-            filterLinks.forEach(function (item) {
-                item.classList.remove("active");
-            });
+            // Lap qua tung du an
+            projects.forEach(function (project) {
 
-            link.classList.add("active");
+                // Lay loai cua du an
+                const category = project.dataset.category;
 
-            // Hien thi cac du an phu hop
-            projectCards.forEach(function (card) {
-                const category = card.dataset.category;
-
-                if (selectedFilter === "all" ||
-                    selectedFilter === category) {
-                    card.hidden = false;
+                // Neu chon tat ca hoac dung loai thi hien thi
+                if (filter === "all" || filter === category) {
+                    project.style.display = "";
                 } else {
-                    card.hidden = true;
+                    project.style.display = "none";
                 }
             });
+
+            // Xoa class active o tat ca cac nut
+            filterButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            // Them class active cho nut dang chon
+            button.classList.add("active");
         });
     });
 }
@@ -83,7 +83,7 @@ function initProjectFilter() {
 
 // 3. MO VA DONG CHI TIET DU AN
 function initProjectDetails() {
-    const modal = document.getElementById("projectModal");
+    const modal = document.getElementById("duan-an");
     const detailButtons = document.querySelectorAll(".nut-chitiet");
     const closeButton = document.getElementById("btnDong");
 
@@ -127,7 +127,7 @@ function initProjectDetails() {
 
 // 4. KIEM TRA BIEU MAU LIEN HE
 function initContactForm() {
-    const form = document.getElementById("contactForm");
+    const form = document.getElementById("bieumaulh");
 
     if (!form) return;
 
@@ -260,3 +260,4 @@ function initBackToTop() {
         });
     });
 }
+
