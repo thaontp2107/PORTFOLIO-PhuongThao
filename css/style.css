@@ -45,8 +45,8 @@ header nav ul li a{
     color: white;
     font-weight: bold;
 }
-header div a{
-    font-family: "NGUYỄN THỊ PHƯƠNG THẢO", serif;
+header div>a{
+    font-family: serif, sans-serif;
     font-style: italic;
     font-weight: 1000;
     font-size: 25px;
@@ -55,7 +55,7 @@ header div a{
 }
 main{
     width: 80%;
-    margin: 80px auto;
+    margin: 6% auto;
     display: grid;
     grid-template-rows: repeat(6, auto);
     gap: 80px;
@@ -88,22 +88,22 @@ main{
     text-align: justify; 
 }
 .knut{
-    min-width: 200px;
+    min-width: 150px;
+    display: flex;
+    justify-content: space-between;
 }
 .knut a{
     text-decoration: none;
     border: 1px solid #fc4e04;
-    padding: 5px 10px;
+    padding: 3px 8px;
     color: white;
     border-radius: 15px;  
+    font-size: 13px;
 }
 .knut a:hover{
     background-color: rgb(248, 90, 79);
     font-weight: bold;
     color: black;
-}
-.knut a:last-child{
-    margin-left: 15px;
 }
 #gthieu{
     display: flex;
@@ -267,7 +267,7 @@ main{
     gap: 30px;
     list-style: none;
 }
-.duan-menu ul button {
+.duan-menu  button {
     color: rgb(216, 24, 10);
     font-weight: bold;
     border: 1px solid white;
@@ -276,11 +276,11 @@ main{
     background: transparent;
     cursor: pointer;
 }
-.duan-menu ul li:hover{
+.duan-menu  li:hover{
     transform: scale(1.04);
     box-shadow: 4px 6px 8px rgba(202, 30, 17, 0.18);
 }
-.duan-menu ul button:hover{
+.duan-menu  button:hover{
     cursor: pointer;
     border: 1.5px solid white;
     background-color: #2A1014;
@@ -358,17 +358,32 @@ main{
     display: flex;
     gap: 10px;
 }
-.duan-footer .duan-lk a{
+.duan-lk a{
     border: 1px solid #1049c2;
     text-decoration: none;
     padding:2px 5px;
     color: #1049c2;
 }
 
-.duan .duan-lk a:hover{
+.duan-lk a:hover{
     text-decoration: underline;
 }
-
+#duan-an{
+    border: 1px solid #aaa;
+    width: 60%;
+    aspect-ratio: 10 / 6;
+    margin: auto;
+    padding: 5px 8px;
+}
+#duan-an #nutDong {
+    background-color: white;
+    color: black;
+    border: 1.5px solid #aaa;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+}
 #knghiem{
     display: flex;
     flex-direction: column;
@@ -571,7 +586,7 @@ footer div:nth-child(2) a:hover{
     color: rgb(196, 36, 24);
     text-decoration: underline;
 }
-footer p:last-child button{
+footer #back{
     font-size: 20px;
     font-weight: 400;
     border: 2px solid white;
@@ -583,13 +598,13 @@ footer p:last-child button{
     bottom: 20px;
     color: white;
 }
-footer p:last-child button:hover{
+footer #back{
     cursor: pointer;
     transform: scale(0.9);
 }
 
 /* Mac dinh an nut menu tren may tinh */
-#menuToggle {
+#menu_dth {
     display: none;
 }
 
@@ -743,7 +758,7 @@ footer p:last-child button:hover{
         display: block;
     }
 
-    #menuToggle {
+    #menu_dth {
         display: block;
     }
 
@@ -987,88 +1002,92 @@ footer p:last-child button:hover{
 
 
 /* NUT MENU VA DOI GIAO DIEN */
-#menuToggle,
-#themeToggle {
-    border: 1px solid #fc4e04;
+#menu_dth,
+#sangtoi {
+    border: 1px solid #9a0303;
     border-radius: 8px;
     padding: 5px 10px;
     background: transparent;
     color: white;
-    font-size: 20px;
     cursor: pointer;
+    font-size: 15px;
 }
 
-
 /* GIAO DIEN SANG */
-body.light-theme {
+body.gd_sang {
     background-color: #f5f5f5;
     color: #1e293b;
 }
 
-body.light-theme header,
-body.light-theme footer {
+body.gd_sang header,
+body.gd_sang footer {
     background-color: #e2e8f0;
     color: #1e293b;
 }
 
-body.light-theme header nav ul li a,
-body.light-theme footer div:nth-child(2) a {
+body.gd_sang header nav ul li a,
+body.gd_sang footer div:nth-child(2) a {
     color: #1e293b;
 }
 
-body.light-theme .gthieu div,
-body.light-theme .kn-khoi,
-body.light-theme .duan {
+body.gd_sang .gthieu div,
+body.gd_sang .kn-khoi,
+body.gd_sang .duan {
     border-color: #64748b;
 }
 
-body.light-theme .duan-header p,
-body.light-theme .duan p,
-body.light-theme .gthieu p {
+body.gd_sang .duan-header p,
+body.gd_sang .duan p,
+body.gd_sang .gthieu p {
     color: #475569;
 }
 
-body.light-theme .duan-menu button {
+body.gd_sang .duan-menu button {
     background-color: #e2e8f0;
     color: #b91c1c;
 }
 
-body.light-theme .duan-menu button.active {
+body.gd_sang .duan-menu button.active {
     background-color: rgb(184, 21, 21);
     color: white;
     border-color: rgb(184, 21, 21);
 }
 
-body.light-theme .cv a,
-body.light-theme .knut a {
+body.gd_sang .cv a,
+body.gd_sang .knut a {
     color: #1e293b;
     border-color: #b91c1c;
 }
 
-body.light-theme .duan:hover,
-body.light-theme .kn-khoi:hover {
+body.gd_sang .duan:hover,
+body.gd_sang .kn-khoi:hover {
     background-color: #fee2e2;
 }
 
-body.light-theme #menuToggle,
-body.light-theme #themeToggle {
-    color: #1e293b;
+body.gd_sang #menu_dth,
+body.gd_sang #sangtoi {
+    color: black;
 }
 
-body.light-theme #duan-an {
+body.gd_sang #menu_dth.active{
+    font-size: 13px;
+}
+
+body.gd_sang #duan-an {
     background-color: white;
     color: #1e293b;
 }
 
-body.light-theme #duan-an p {
+body.gd_sang #duan-an p {
     color: #475569;
 }
 
-body.light-theme #back {
+body.gd_sang #back {
     color: white;
 }
 
-body.light-theme .ttin,
-body.light-theme .bieumau {
+body.gd_sang .ttin,
+body.gd_sang .bieumau {
     background-color: #f8fafc;
 }
+

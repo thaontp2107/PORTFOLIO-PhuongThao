@@ -1,147 +1,130 @@
-
 // CHO HTML TAI XONG MOI CHAY JAVASCRIPT
 document.addEventListener("DOMContentLoaded", function () {
-    initMobileMenu();
-    initProjectFilter();
-    initProjectDetails();
-    initContactForm();
-    initTheme();
-    initBackToTop();
+    MenuDienthoai();
+    LocDuAn();
+    ChiTietDuAn();
+    KiemTraBieuMau();
+    DoiGiaoDien();
+    VeDauTrang();
 });
 
 
 // 1. MENU THU GON TREN DIEN THOAI
-function initMobileMenu() {
+function MenuDienthoai() {
     const menu = document.getElementById("menu");
-    const menuButton = document.getElementById("menuToggle");
+    const nutMenu = document.getElementById("menu_dth");
 
-    if (!menu || !menuButton) return;
+    if (!menu || !nutMenu) return;
 
     // Bam nut de mo hoac dong menu
-    menuButton.addEventListener("click", function () {
+    nutMenu.addEventListener("click", function () {
         menu.classList.toggle("menu-open");
 
         if (menu.classList.contains("menu-open")) {
-            menuButton.textContent = "✕";
+            nutMenu.textContent = "Đóng";
+            nutMenu.classList.add("active");
         } else {
-            menuButton.textContent = "☰";
+            nutMenu.textContent = "☰";
+            nutMenu.classList.remove("active");
         }
     });
 
     // Bam vao lien ket thi dong menu
-    const links = menu.querySelectorAll("a");
+    const dsLienKet = menu.querySelectorAll("a");
 
-    links.forEach(function (link) {
-        link.addEventListener("click", function () {
+    dsLienKet.forEach(function (lienKet) {
+        lienKet.addEventListener("click", function () {
             menu.classList.remove("menu-open");
-            menuButton.textContent = "☰";
+            nutMenu.textContent = "☰";
         });
     });
 }
 
+
 // 2. LOC DU AN THEO NHOM
-function initProjectFilter() {
-    // Lay cac nut loc
-    const filterButtons = document.querySelectorAll(".duan-menu button");
+function LocDuAn() {
+    const dsNutLoc = document.querySelectorAll(".duan-menu button");
+    const dsDuAn = document.querySelectorAll("#duan > .duan[data-category]");
 
-    // Lay danh sach du an
-    const projects = document.querySelectorAll("#duan > .duan[data-category]");
+    dsNutLoc.forEach(function (nut) {
+        nut.addEventListener("click", function () {
+            
+            const loaiLoc = nut.dataset.filter;
+            dsDuAn.forEach(function (duAn) {
 
-    // Lap qua tung nut loc
-    filterButtons.forEach(function (button) {
+                const loaiDuAn = duAn.dataset.category;
 
-        button.addEventListener("click", function () {
-
-            // Lay loai du an can loc
-            const filter = button.dataset.filter;
-
-            // Lap qua tung du an
-            projects.forEach(function (project) {
-
-                // Lay loai cua du an
-                const category = project.dataset.category;
-
-                // Neu chon tat ca hoac dung loai thi hien thi
-                if (filter === "all" || filter === category) {
-                    project.style.display = "";
+                if (loaiLoc === "all" || loaiLoc === loaiDuAn) {
+                    duAn.style.display = "";
                 } else {
-                    project.style.display = "none";
+                    duAn.style.display = "none";
                 }
             });
 
-            // Xoa class active o tat ca cac nut
-            filterButtons.forEach(function (btn) {
-                btn.classList.remove("active");
+            dsNutLoc.forEach(function (nutLoc) {
+                nutLoc.classList.remove("active");
             });
 
-            // Them class active cho nut dang chon
-            button.classList.add("active");
+            nut.classList.add("active");
         });
     });
 }
 
 
 // 3. MO VA DONG CHI TIET DU AN
-function initProjectDetails() {
-    const modal = document.getElementById("duan-an");
-    const detailButtons = document.querySelectorAll(".nut-chitiet");
-    const closeButton = document.getElementById("btnDong");
+function ChiTietDuAn() {
+    const hopThoai = document.getElementById("duan-an");
+    const dsNutChiTiet = document.querySelectorAll(".nut-chitiet");
+    const nutDong = document.getElementById("nutDong");
 
-    if (!modal || !closeButton) return;
+    if (!hopThoai || !nutDong) return;
 
-    const detailArticles = modal.querySelectorAll("article");
+    const dsBaiViet = hopThoai.querySelectorAll("article");
 
-    // An tat ca noi dung chi tiet khi moi vao trang
-    detailArticles.forEach(function (article) {
-        article.hidden = true;
+    dsBaiViet.forEach(function (baiviet) {
+        baiviet.hidden = true;
     });
 
-    // Bam nut xem chi tiet
-    detailButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            const targetId = button.dataset.target;
-            const selectedArticle = document.getElementById(targetId);
+    dsNutChiTiet.forEach(function (nut) {
+        nut.addEventListener("click", function () {
+            const idCanMo = nut.dataset.target;
+            const baiDuocChon = document.getElementById(idCanMo);
 
-            if (!selectedArticle || !modal.showModal) return;
+            if (!baiDuocChon || !hopThoai.showModal) return;
 
-            // An cac bai viet khac
-            detailArticles.forEach(function (article) {
-                article.hidden = true;
+            dsBaiviet.forEach(function (baiviet) {
+                baiviet.hidden = true;
             });
-
-            // Hien thi bai viet duoc chon
-            selectedArticle.hidden = false;
-
-            // Mo hop thoai
-            modal.showModal();
+            baiDuocChon.hidden = false;
+            hopThoai.showModal();
         });
     });
 
-    // Bam nut dong
-    closeButton.addEventListener("click", function () {
-        modal.close();
+    nutDong.addEventListener("click", function () {
+        hopThoai.close();
     });
-
     // Bam phim Escape duoc dialog ho tro mac dinh
 }
 
+
+
+
 // 4. KIEM TRA BIEU MAU LIEN HE
-function initContactForm() {
+function KiemTraBieuMau() {
     const form = document.getElementById("bieumaulh");
 
     if (!form) return;
 
-    const nameInput = document.getElementById("ten");
-    const emailInput = document.getElementById("email");
-    const subjectInput = document.getElementById("chude");
-    const contentInput = document.getElementById("nd");
+    const oHoTen = document.getElementById("ten");
+    const oEmail = document.getElementById("email");
+    const oChuDe = document.getElementById("chude");
+    const oNoiDung = document.getElementById("nd");
 
-    if (!nameInput || !emailInput ||
-        !subjectInput || !contentInput) return;
+    if (!oHoTen || !oEmail || !oChuDe || !oNoiDung) return;
 
     // Kiem tra ho ten
-    function validateName() {
-        if (nameInput.value.trim() === "") {
+    function kiemTraTen() {
+        if (oHoTen.value.trim() === "") {
             alert("Vui lòng nhập họ và tên.");
             return false;
         }
@@ -150,11 +133,11 @@ function initContactForm() {
     }
 
     // Kiem tra email
-    function validateEmail() {
-        const email = emailInput.value.trim();
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    function kiemTraEmail() {
+        const giaTriEmail = oEmail.value.trim();
+        const mauEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!emailPattern.test(email)) {
+        if (!mauEmail.test(giaTriEmail)) {
             alert("Email không hợp lệ.");
             return false;
         }
@@ -163,8 +146,8 @@ function initContactForm() {
     }
 
     // Kiem tra chu de
-    function validateSubject() {
-        if (subjectInput.value.trim().length < 5) {
+    function kiemTraChuDe() {
+        if (oChuDe.value.trim().length < 5) {
             alert("Chủ đề phải có ít nhất 5 ký tự.");
             return false;
         }
@@ -173,8 +156,8 @@ function initContactForm() {
     }
 
     // Kiem tra noi dung
-    function validateContent() {
-        if (contentInput.value.trim().length < 20) {
+    function kiemTraNoiDung() {
+        if (oNoiDung.value.trim().length < 20) {
             alert("Nội dung phải có ít nhất 20 ký tự.");
             return false;
         }
@@ -186,12 +169,12 @@ function initContactForm() {
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const nameOK = validateName();
-        const emailOK = validateEmail();
-        const subjectOK = validateSubject();
-        const contentOK = validateContent();
+        const tenHopLe = kiemTraTen();
+        const emailHopLe = kiemTraEmail();
+        const chuDeHopLe = kiemTraChuDe();
+        const noiDungHopLe = kiemTraNoiDung();
 
-        if (nameOK && emailOK && subjectOK && contentOK) {
+        if (tenHopLe && emailHopLe && chuDeHopLe && noiDungHopLe) {
             alert("Dữ liệu hợp lệ! Đây là biểu mẫu mô phỏng, chưa gửi thông tin.");
 
             form.reset();
@@ -201,45 +184,45 @@ function initContactForm() {
 
 
 // 5. CHUYEN GIAO DIEN SANG VA TOI
-function initTheme() {
-    const themeButton = document.getElementById("themeToggle");
+function DoiGiaoDien() {
+    const nutGiaoDien = document.getElementById("sangtoi");
 
-    if (!themeButton) return;
+    if (!nutGiaoDien) return;
 
     // Lay giao dien da luu
-    let theme = "dark";
+    let giaoDien = "toi";
 
     try {
-        theme = localStorage.getItem("portfolio-theme") || "dark";
+        giaoDien = localStorage.getItem("giaodien") || "toi";
     } catch (error) {
-        theme = "dark";
+        giaoDien = "toi";
     }
 
     // Ap dung giao dien
-    function applyTheme() {
-        if (theme === "light") {
-            document.body.classList.add("light-theme");
-            themeButton.textContent = "☾";
+    function apDungGiaoDien() {
+        if (giaoDien === "sang") {
+            document.body.classList.add("gd_sang");
+            nutGiaoDien.textContent = "☾";
         } else {
-            document.body.classList.remove("light-theme");
-            themeButton.textContent = "☀";
+            document.body.classList.remove("gd_sang");
+            nutGiaoDien.textContent = "☀";
         }
     }
 
-    applyTheme();
+    apDungGiaoDien();
 
     // Bam nut de doi giao dien
-    themeButton.addEventListener("click", function () {
-        if (theme === "dark") {
-            theme = "light";
+    nutGiaoDien.addEventListener("click", function () {
+        if (giaoDien === "sang") {
+            giaoDien = "toi";
         } else {
-            theme = "dark";
+            giaoDien = "sang";
         }
 
-        applyTheme();
+        apDungGiaoDien();
 
         try {
-            localStorage.setItem("portfolio-theme", theme);
+            localStorage.setItem("giaodien", giaoDien);
         } catch (error) {
             // Van doi giao dien du khong luu duoc
         }
@@ -248,16 +231,15 @@ function initTheme() {
 
 
 // 6. NUT QUAY VE DAU TRANG
-function initBackToTop() {
-    const backButton = document.getElementById("back");
+function VeDauTrang() {
+    const nutLenDau = document.getElementById("back");
 
-    if (!backButton) return;
+    if (!nutLenDau) return;
 
-    backButton.addEventListener("click", function () {
+    nutLenDau.addEventListener("click", function () {
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
     });
 }
-

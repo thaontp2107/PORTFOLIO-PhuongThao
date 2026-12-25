@@ -1,0 +1,86 @@
+document.addEventListener("DOMContentLoaded", function..
+==>Chờ HTML tải và phân tích xong rồi mới thực hiện những câu lệnh bên trong.
+- document: Đại diện cho trang HTML hiện tại.
+- addEventListener(): Phương thức dùng để lắng nghe một sự kiện.
+- "DOMContentLoaded": Sự kiện xảy ra khi trình duyệt đã phân tích xong HTML và xây dựng DOM.
+-sử dụng sự kiện DOMContentLoaded để đảm bảo HTML đã được phân tích xong trước khi JavaScript thao tác với các phần tử HTML, 
+tránh trường hợp không tìm thấy phần tử
+Lưu ý: DOMContentLoaded không cần đợi tất cả hình ảnh, video và tài nguyên bên ngoài tải xong.
+
+khai báo bằng const vì  không cần gán lại biến
+
+1. MENU THU GON TREN DIEN THOAI
+function MenuDienthoai() {
+    const menu = document.getElementById("menu");
+    const nutMenu = document.getElementById("menu_dth");  
+=> khai báo biến menu và nutMenu, menu chứa thẻ có id là menu, 
+biến nutMenu chứa id menu_dth
+
+    if (!menu || !nutMenu) return;
+=> nếu không có 2 biến này thì thoát hàm
+
+    // Bam nut de mo hoac dong menu
+    nutMenu.addEventListener("click", function () {  ->Đăng ký sự kiện click cho nút nutMenu. Khi người dùng nhấn vào nút, hàm bên trong addEventListener() sẽ được thực hiện.
+        menu.classList.toggle("menu-open"); =>toggle() gọi là phương thức bật/tắt (thêm hoặc xóa class).
+    =>Thêm class menu-open nếu chưa có, xóa class nếu đã có. Không phải class của menu được thêm vào class menu-open.
+    classList: Quản lý các class CSS của phần tử HTML.
+        if (menu.classList.contains("menu-open")) { => Nếu phần tử menu có class menu-open, tức là menu đang mở, chương trình thay nội dung của nút menu_dth thành chữ Đóng.
+            nutMenu.textContent = "Đóng";  
+    textContent dùng để thay đổi nội dung văn bản bên trong phần tử HTML.
+        } else {
+            nutMenu.textContent = "☰"; nếu menu đang đóng thì thêm ☰, nếu không có dòng này thì khi đóng id menu_dth sẽ chứa chữ đóng thôi
+        }
+    });
+
+    // Bam vao lien ket thi dong menu
+    const dsLienKet = menu.querySelectorAll("a");
+-dsLienKet sẽ lấy tất cả thẻ a
+    dsLienKet.forEach(function (lienKet) {
+-forEach(): Duyệt qua từng phần tử a trong danh sách.
+
+        lienKet.addEventListener("click", function () {
+    => khi nhấn vào từng phần tử lienKet thì xóa menu đang mở
+            menu.classList.remove("menu-open");
+            nutMenu.textContent = "☰"; -> đổi nội dung nút vè ☰
+        });
+    });
+}
+
+
+
+đối_tượng.thuộc_tính
+đối_tượng.phương_thức()
+biến.thuọc_tính.phương_thức()
+
+
+dataset	Truy cập các thuộc tính data-* trong HTML.
+filter	Lấy giá trị của data-filter trong HTML.
+category	Lấy giá trị của data-category trong HTML.
+style	Truy cập các thuộc tính CSS của phần tử.
+display	Quy định cách hiển thị phần tử.
+classList	Quản lý danh sách class CSS của phần tử.
+
+querySelectorAll()	Lấy tất cả phần tử phù hợp với bộ chọn CSS.
+forEach()	Duyệt lần lượt từng phần tử trong danh sách.
+addEventListener()	Đăng ký sự kiện cho phần tử.
+remove()	Xóa một class khỏi phần tử.
+add()	Thêm một class vào phần tử.
+
+data-filter và data-category là thuộc tính dữ liệu tùy chỉnh (Custom Data Attributes) trong HTML.
+data-filter: Nằm ở nút lọc - Lưu loại người dùng muốn chọn
+data-category: Nằm ở dự án -  Lưu loại của từng dự án
+
+khi không tìm thấy phần tử nào thì 
+getElementById()	Trả về null           -> lấy id
+querySelector()	    Trả về null           -> lấy class/id, ptu tìm thấy đầu tiên
+querySelectorAll()	Trả về NodeList rỗng  -> lấy tất cả ptu đó
+
+vì null thì không duyệt được và gây lỗi khi gọi pthuc trực tiếp
+ còn ds rỗng[] thì vẫn duyệt được và không gây lỗi khi gọi phương thức trực tiếp
+
+showModal() là phương thức có sẵn của JavaScript DOM, dùng để mở một hộp thoại (dialog) ở chế độ modal.
+Vì thẻ <dialog> được HTML cung cấp sẵn để tạo hộp thoại, nên khi làm chức năng xem chi tiết dự án trong portfolio, sử dụng <dialog> sẽ thuận tiện hơn
+
+
+
+
